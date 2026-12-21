@@ -1,0 +1,32 @@
+name: publish-web
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the web build
+        run: |
+          set -euo pipefail
+          curl -sSL --fail --retry 3 -o web.zip "https://drive.usercontent.google.com/download?id=1zzWNksX6r_n9xQOSkmOOldAYfZb-Rcof&export=download&confirm=t"
+          ls -l web.zip
+          unzip -q web.zip -d site
+          ls site
+          test -f site/index.html
+          test -f site/manifest.json
+      - name: Commit the site
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r site/. .
+          rm -rf site web.zip
+          git add -A
+          git commit -m "publish web build (حم على الويب)"
+          git push
