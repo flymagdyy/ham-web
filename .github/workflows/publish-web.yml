@@ -14,7 +14,7 @@ jobs:
       - name: Download the web build
         run: |
           set -euo pipefail
-          curl -sSL --fail --retry 3 -o web.zip "https://drive.usercontent.google.com/download?id=1zzWNksX6r_n9xQOSkmOOldAYfZb-Rcof&export=download&confirm=t"
+          curl -sSL --fail --retry 3 -o web.zip "https://drive.usercontent.google.com/download?id=1qX__xE425shu-oavkwkGQrl2YBrtuBWV&export=download&confirm=t"
           ls -l web.zip
           unzip -q web.zip -d site
           ls site
