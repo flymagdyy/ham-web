@@ -1,0 +1,28 @@
+name: fix-base-href
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the app at its own sub-path
+        run: |
+          set -euo pipefail
+          grep -n '<base href' index.html
+          sed -i 's|<base href="/">|<base href="/ham-web/">|' index.html
+          grep -n '<base href' index.html
+          git diff --stat
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "base href /ham-web/ so the app loads from its own path"
+          git push
